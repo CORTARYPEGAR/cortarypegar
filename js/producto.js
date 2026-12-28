@@ -167,7 +167,66 @@ function textoDetallesItem(item){
    CAMPOS SEGÚN TIPO DE PRODUCTO
 ========================================================= */
 
+/* =========================================================
+   PRODUCTOS CON OPCIONES PROPIAS (sets premium, clickers)
+   Se definen en js/productos.js, dentro de "opciones".
+========================================================= */
+
+const PICTOGRAMAS = window.CP_PICTOGRAMAS || [];
+
+function campoOpcion(opcion,i){
+  const id = "opcion" + i;
+  const ayuda = texto => texto ? `<small id="${id}Ayuda">${escapar(texto)}</small>` : "";
+  const etiqueta = `<label for="${id}">${escapar(opcion.nombre)}</label>`;
+
+  if(opcion.tipo === "lista"){
+    return `<div class="field">${etiqueta}
+      <select id="${id}" required>
+        <option value="" disabled selected>Selecciona una opción</option>
+        ${opcion.valores.map(v => `<option value="${escapar(v)}">${escapar(v)}${opcion.precios ? " · " + monedaCorta(opcion.precios[v]) : ""}</option>`).join("")}
+      </select></div>`;
+  }
+
+  if(opcion.tipo === "letras"){
+    return `<div class="field">${etiqueta}
+      <input id="${id}" type="text" maxlength="${opcion.maximo}" placeholder="${escapar(opcion.ejemplo)}" required>
+      ${ayuda(`Hasta ${opcion.incluidas} letras incluidas. Cada letra adicional suma ${monedaCorta(opcion.adicional)}. Los espacios no se cobran.`)}</div>`;
+  }
+
+  if(opcion.tipo === "pictogramas"){
+    if(!PICTOGRAMAS.length){
+      return `<div class="field">${etiqueta}
+        <input id="${id}" type="text" maxlength="200" placeholder="Ej: agua, baño, sí, no" required>
+        ${ayuda("Elige primero el tamaño.")}</div>`;
+    }
+    return `<div class="field"><span class="field-title" id="${id}Titulo">${escapar(opcion.nombre)}</span>
+      <div class="picto-grid" id="${id}" role="group" aria-labelledby="${id}Titulo" aria-describedby="${id}Ayuda">
+        ${PICTOGRAMAS.map(p => `<button class="picto" type="button" data-picto="${escapar(p.nombre)}" aria-pressed="false"><img src="${escapar(p.imagen)}" alt="" loading="lazy"><span>${escapar(p.nombre)}</span></button>`).join("")}
+      </div>
+      ${ayuda("Elige primero el tamaño.")}</div>`;
+  }
+
+  return `<div class="field">${etiqueta}
+    <input id="${id}" type="text" maxlength="200" placeholder="${escapar(opcion.ejemplo || "")}"${opcion.requerido ? " required" : ""}>
+    ${ayuda(opcion.ayuda)}</div>`;
+}
+
+function listaIncluye(){
+  if(!producto.incluye?.length) return "";
+  return `<div class="incluye"><h2>Qué incluye</h2><ul>${producto.incluye.map(x => `<li>${escapar(x)}</li>`).join("")}</ul></div>`;
+}
+
+function miniaturas(){
+  if(!(producto.imagenes?.length > 1)) return "";
+  return `<div class="thumbs">${producto.imagenes.map((src,i) => `<button class="thumb${i ? "" : " on"}" type="button" data-foto="${escapar(src)}" aria-label="Ver foto ${i+1}"><img src="${escapar(src)}" alt="" loading="lazy"></button>`).join("")}</div>`;
+}
+
+
 function camposPersonalizacion(){
+
+  if(producto.opciones){
+    return producto.opciones.map(campoOpcion).join("");
+  }
 
 
   /* =======================================================
@@ -602,7 +661,7 @@ else{
         id="cartCheckout"
         type="button">
 
-        Finalizar carrito por WhatsApp
+        Finalizar compra
 
       </button>
 
@@ -803,6 +862,8 @@ else{
         </div>
 
 
+        ${miniaturas()}
+
         <p class="image-note">
           ${producto.imagen ? 'Imagen de referencia del producto.' : 'Foto del producto próximamente.'}
         </p>
@@ -835,7 +896,7 @@ else{
 
         <div class="product-price">
 
-          ${
+          ${producto.precioDesde ? "Desde " : ""}${
             producto.precio
 
             ?
@@ -857,6 +918,9 @@ else{
           ${producto.descripcion}
 
         </p>
+
+
+        ${listaIncluye()}
 
 
 
@@ -1263,6 +1327,14 @@ function iniciarProducto(){
 
 
 
+  function precioUnidad(){
+    return window.CP_PRECIO_ITEM({
+      productId: PRODUCT_ID,
+      details: producto.opciones ? obtenerDetalles() : {}
+    });
+  }
+
+
   function actualizarResumen(){
 
 
@@ -1284,9 +1356,7 @@ function iniciarProducto(){
 
     moneda(
 
-      producto.precio
-      *
-      cantidad
+      precioUnidad() * cantidad
 
     )
 
@@ -1356,7 +1426,65 @@ function iniciarProducto(){
      PERSONALIZACIÓN
   ======================================================= */
 
+  function pictogramasElegidos(i){
+    return [...document.querySelectorAll(`#opcion${i} .picto.on`)].map(b => b.dataset.picto);
+  }
+
+
+  /* Cuántos pictogramas corresponden al tamaño elegido (0 si aún no se elige). */
+  function pictogramasNecesarios(opcion){
+    const i = producto.opciones.findIndex(o => o.nombre === opcion.segun);
+    return opcion.cantidades[$("opcion"+i).value] || 0;
+  }
+
+
+  function actualizarPictogramas(){
+    producto.opciones?.forEach((opcion,i) => {
+      if(opcion.tipo !== "pictogramas") return;
+      const total = pictogramasNecesarios(opcion);
+      const ayuda = $(`opcion${i}Ayuda`);
+      ayuda.classList.remove("error");
+      if(!total){ ayuda.textContent = "Elige primero el tamaño."; return; }
+      if(!PICTOGRAMAS.length){ ayuda.textContent = `Escribe los ${total} que quieres, separados por coma.`; return; }
+      const botones = [...document.querySelectorAll(`#opcion${i} .picto`)];
+      pictogramasElegidos(i).slice(total).forEach(nombre => {
+        const b = botones.find(x => x.dataset.picto === nombre);
+        b.classList.remove("on");
+        b.setAttribute("aria-pressed","false");
+      });
+      ayuda.textContent = `${pictogramasElegidos(i).length} de ${total} elegidos.`;
+    });
+  }
+
+
+  /* Revisa que se haya elegido la cantidad justa de pictogramas. */
+  function pictogramasCompletos(){
+    const i = producto.opciones?.findIndex(o => o.tipo === "pictogramas") ?? -1;
+    if(i === -1 || !PICTOGRAMAS.length) return true;
+    const total = pictogramasNecesarios(producto.opciones[i]);
+    const elegidos = pictogramasElegidos(i).length;
+    if(elegidos === total) return true;
+    const ayuda = $(`opcion${i}Ayuda`);
+    ayuda.textContent = `Elige ${total} pictogramas. Llevas ${elegidos}.`;
+    ayuda.classList.add("error");
+    ayuda.scrollIntoView({block:"center"});
+    return false;
+  }
+
+
   function obtenerDetalles(){
+
+    /* PRODUCTOS CON OPCIONES PROPIAS */
+
+    if(producto.opciones){
+      return Object.fromEntries(producto.opciones.map((opcion,i) => [
+        opcion.nombre,
+        opcion.tipo === "pictogramas" && PICTOGRAMAS.length
+          ? pictogramasElegidos(i).join(", ")
+          : ($("opcion"+i).value.trim() || "-")
+      ]));
+    }
+
 
 
     /* SENSORIAL */
@@ -1531,8 +1659,9 @@ function iniciarProducto(){
 
 
     if(
-      !$("productForm")
-      .reportValidity()
+      !$("productForm").reportValidity()
+      ||
+      !pictogramasCompletos()
     ){
 
       return null;
@@ -1552,7 +1681,7 @@ function iniciarProducto(){
       producto.nombre,
 
       price:
-      producto.precio,
+      precioUnidad(),
 
       qty:
       cantidadActual(),
@@ -1933,24 +2062,13 @@ function iniciarProducto(){
     }
 
 
+    /* Con precio: directo a la página de pago, sin tocar el carrito. */
 
-    const total =
-
-    item.price
-
-    ?
-
-    moneda(
-
-      item.price
-      *
-      item.qty
-
-    )
-
-    :
-
-    "Por cotizar";
+    if(item.price){
+      localStorage.setItem("cortarPegarDirectoV1",JSON.stringify(item));
+      location.href = "pagar.html?directo=1";
+      return;
+    }
 
 
 
@@ -1962,7 +2080,7 @@ function iniciarProducto(){
 • ${textoDetallesItem(item)}
 • Cantidad: ${item.qty}
 • Fecha: ${fechaBonita(item.date)}
-• Total: ${total}`;
+• Total: Por cotizar`;
 
 
 
@@ -1983,23 +2101,7 @@ function iniciarProducto(){
      FINALIZAR CARRITO
   ======================================================= */
 
-  $("cartCheckout").onclick=()=>{
-    const carrito=obtenerCarrito();
-    if(!carrito.length)return;
-    let subtotal=0;
-    let hayCotizacion=false;
-    const lineas=carrito.map((item,index)=>{
-      const cantidad=Number(item.qty)||1;
-      const precio=Number(item.price)||0;
-      const total=item.cartMode==="fixed-price"?precio:precio*cantidad;
-      if(precio)subtotal+=total;else hayCotizacion=true;
-      const cantidadTexto=item.cartMode==="fixed-price"?(item.fixedUnits+" unidades"):cantidad;
-      const fecha=item.date?`\nFecha: ${fechaBonita(item.date)}`:"";
-      return `${index+1}. ${item.product}\n${textoDetallesItem(item)}\nCantidad: ${cantidadTexto} · ${precio?monedaCorta(total):"Por cotizar"}${fecha}`;
-    }).join("\n\n");
-    const mensaje=`Hola Cortar y Pegar! Quiero hacer este pedido:\n\n${lineas}\n\nSubtotal: ${moneda(subtotal)}${hayCotizacion?"\nHay productos por cotizar.":""}`;
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(mensaje)}`,"_blank");
-  };
+  $("cartCheckout").onclick=()=>{ location.href="pagar.html"; };
 
   /* =======================================================
      ESC
@@ -2032,6 +2134,35 @@ function iniciarProducto(){
      INICIAR
   ======================================================= */
 
+
+  $("productForm").addEventListener("click",e => {
+    const boton = e.target.closest(".picto");
+    if(!boton) return;
+    const i = Number(boton.parentElement.id.replace("opcion",""));
+    const encender = !boton.classList.contains("on");
+    if(encender && pictogramasElegidos(i).length >= pictogramasNecesarios(producto.opciones[i])) return;
+    boton.classList.toggle("on",encender);
+    boton.setAttribute("aria-pressed",String(encender));
+    actualizarPictogramas();
+  });
+
+
+  if(producto.opciones){
+    $("productForm").addEventListener("input",() => {
+      actualizarPictogramas();
+      actualizarResumen();
+    });
+  }
+
+
+  document.querySelector(".thumbs")?.addEventListener("click",e => {
+    const mini = e.target.closest(".thumb");
+    if(!mini) return;
+    document.querySelector(".product-photo").src = mini.dataset.foto;
+    document.querySelectorAll(".thumb").forEach(x => x.classList.toggle("on",x === mini));
+  });
+
+
   actualizarResumen();
 
   actualizarContadorFavoritos();
@@ -2039,4 +2170,4 @@ function iniciarProducto(){
   renderCarrito();
 
 
-}
+}

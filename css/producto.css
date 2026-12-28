@@ -729,3 +729,113 @@ footer{
 }.cart-fixed{padding:7px 11px;border:1px solid var(--borde);border-radius:99px;color:var(--texto2);font-size:12px;background:#FFF8FB}
 
 footer a{color:var(--magenta);text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+
+
+/* Encabezado en celular: el logo se adapta para que el carrito no se corte */
+@media(max-width:600px){
+  .top{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    gap:8px;
+  }
+  .logo{
+    width:100%;
+    max-width:150px;
+    justify-self:center;
+  }
+}
+@media(max-width:380px){
+  .top-actions{
+    gap:6px;
+  }
+  .icon-btn{
+    width:38px;
+    height:38px;
+  }
+}
+
+/* QUÉ INCLUYE */
+.incluye{
+  margin:0 0 24px;
+  padding:18px 20px;
+  background:#FFF5F9;
+  border:1px dashed var(--borde);
+  border-radius:20px;
+}
+.incluye h2{
+  color:var(--magenta);
+  font-size:18px;
+  margin-bottom:10px;
+}
+.incluye ul{
+  padding-left:20px;
+  line-height:1.7;
+  font-size:14px;
+}
+.incluye li::marker{
+  color:var(--rosa-medio);
+}
+
+/* GALERÍA */
+.thumbs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.thumb{
+  width:72px;
+  height:72px;
+  border-radius:14px;
+  overflow:hidden;
+  border:2px solid var(--borde);
+}
+.thumb.on{
+  border-color:var(--magenta);
+}
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* PICTOGRAMAS */
+.field-title{
+  display:block;
+  font-weight:600;
+  font-size:14px;
+  margin-bottom:7px;
+}
+.picto-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(84px,1fr));
+  gap:8px;
+  max-height:330px;
+  overflow-y:auto;
+  padding:8px;
+  border:1.5px solid var(--borde);
+  border-radius:13px;
+}
+.picto{
+  padding:8px 4px;
+  border:2px solid transparent;
+  border-radius:12px;
+  background:#FFF5F9;
+  font-size:12px;
+}
+.picto.on{
+  border-color:var(--magenta);
+  background:#fff;
+}
+.picto img{
+  display:block;
+  width:48px;
+  height:48px;
+  margin:0 auto 5px;
+  object-fit:contain;
+}
+.field small.error{
+  color:#B3123F;
+  font-size:13px;
+  font-weight:600;
+}

@@ -35,10 +35,15 @@ window.CP_CATEGORIAS = {
     "icono": "💼",
     "descripcion": "Stickers, tarjetas, packaging y materiales personalizados para emprendimientos, empresas y marcas."
   },
+  "sensoriales": {
+    "titulo": "Sensoriales 3D",
+    "icono": "🌈",
+    "descripcion": "Piezas impresas en 3D para apretar, girar y manipular, con opciones de apoyo sensorial para personas neurodivergentes."
+  },
   "mas": {
     "titulo": "Más productos",
     "icono": "✨",
-    "descripcion": "Calendarios, papelería, productos sensoriales, impresiones 3D y mucho más."
+    "descripcion": "Calendarios, papelería, impresiones 3D y mucho más."
   }
 };
 
@@ -478,6 +483,226 @@ window.CP_PRODUCTOS = {
       "regalos"
     ]
   },
+  "set-premium-fresas": {
+    "nombre": "Set Premium Fresas",
+    "precio": 38000,
+    "categoria": "sets",
+    "categoriaNombre": "Colección Premium",
+    "coleccion": "premium",
+    "icono": "🎀",
+    "emoji": "🍓",
+    "descripcion": "Set de papelería y piezas 3D con diseño propio de fresas. Todo combinado y listo para usar o regalar.",
+    "tipo": "set",
+    "imagen": "imagenes/productos/premium-fresas-1.jpg",
+    "imagenes": [
+      "imagenes/productos/premium-fresas-1.jpg",
+      "imagenes/productos/premium-fresas-2.jpg"
+    ],
+    "incluye": [
+      "1 agenda tamaño A5, con anillado de discos o tradicional",
+      "1 libreta A6, con anillado de discos o tradicional",
+      "2 hojas de stickers",
+      "1 marcapáginas",
+      "1 lápiz 3D",
+      "1 lápiz con diseño",
+      "1 llavero clicker",
+      "1 chapita"
+    ],
+    "opciones": [
+      {
+        "nombre": "Anillado de la agenda A5",
+        "tipo": "lista",
+        "valores": [
+          "Discos",
+          "Tradicional"
+        ]
+      },
+      {
+        "nombre": "Anillado de la libreta A6",
+        "tipo": "lista",
+        "valores": [
+          "Discos",
+          "Tradicional"
+        ]
+      },
+      {
+        "nombre": "Detalles",
+        "tipo": "texto",
+        "ejemplo": "Ej: indicaciones para tu pedido...",
+        "ayuda": "Opcional."
+      }
+    ],
+    "id": "set-premium-fresas",
+    "pagina": "set-premium-fresas.html",
+    "categorias": [
+      "sets"
+    ]
+  },
+  "set-premium-cerezas": {
+    "nombre": "Set Premium Cerezas",
+    "precio": 38000,
+    "categoria": "sets",
+    "categoriaNombre": "Colección Premium",
+    "coleccion": "premium",
+    "icono": "🎀",
+    "emoji": "🍒",
+    "descripcion": "Set de papelería y piezas 3D con diseño propio de cerezas. Todo combinado y listo para usar o regalar.",
+    "tipo": "set",
+    "imagen": "imagenes/productos/premium-cerezas-1.jpg",
+    "imagenes": [
+      "imagenes/productos/premium-cerezas-1.jpg",
+      "imagenes/productos/premium-cerezas-2.jpg"
+    ],
+    "incluye": [
+      "1 agenda tamaño A5, con anillado de discos o tradicional",
+      "1 libreta A6, con anillado de discos o tradicional",
+      "2 hojas de stickers",
+      "1 marcapáginas",
+      "1 lápiz 3D",
+      "1 lápiz con diseño",
+      "1 llavero clicker",
+      "1 chapita"
+    ],
+    "opciones": [
+      {
+        "nombre": "Anillado de la agenda A5",
+        "tipo": "lista",
+        "valores": [
+          "Discos",
+          "Tradicional"
+        ]
+      },
+      {
+        "nombre": "Anillado de la libreta A6",
+        "tipo": "lista",
+        "valores": [
+          "Discos",
+          "Tradicional"
+        ]
+      },
+      {
+        "nombre": "Detalles",
+        "tipo": "texto",
+        "ejemplo": "Ej: indicaciones para tu pedido...",
+        "ayuda": "Opcional."
+      }
+    ],
+    "id": "set-premium-cerezas",
+    "pagina": "set-premium-cerezas.html",
+    "categorias": [
+      "sets"
+    ]
+  },
+  "set-premium-girasol": {
+    "nombre": "Set Premium Girasol",
+    "precio": 38000,
+    "categoria": "sets",
+    "categoriaNombre": "Colección Premium",
+    "coleccion": "premium",
+    "icono": "🎀",
+    "emoji": "🌻",
+    "descripcion": "Set de papelería y piezas 3D con diseño propio de girasol. Todo combinado y listo para usar o regalar.",
+    "tipo": "set",
+    "imagen": "imagenes/productos/premium-girasol-1.jpg",
+    "imagenes": [
+      "imagenes/productos/premium-girasol-1.jpg",
+      "imagenes/productos/premium-girasol-2.jpg"
+    ],
+    "incluye": [
+      "1 agenda tamaño A5, con anillado de discos o tradicional",
+      "1 libreta A6, con anillado de discos o tradicional",
+      "2 hojas de stickers",
+      "1 marcapáginas",
+      "1 lápiz 3D",
+      "1 lápiz con diseño",
+      "1 llavero clicker",
+      "1 chapita"
+    ],
+    "opciones": [
+      {
+        "nombre": "Anillado de la agenda A5",
+        "tipo": "lista",
+        "valores": [
+          "Discos",
+          "Tradicional"
+        ]
+      },
+      {
+        "nombre": "Anillado de la libreta A6",
+        "tipo": "lista",
+        "valores": [
+          "Discos",
+          "Tradicional"
+        ]
+      },
+      {
+        "nombre": "Detalles",
+        "tipo": "texto",
+        "ejemplo": "Ej: indicaciones para tu pedido...",
+        "ayuda": "Opcional."
+      }
+    ],
+    "id": "set-premium-girasol",
+    "pagina": "set-premium-girasol.html",
+    "categorias": [
+      "sets"
+    ]
+  },
+  "set-premium-lavanda": {
+    "nombre": "Set Premium Lavanda",
+    "precio": 38000,
+    "categoria": "sets",
+    "categoriaNombre": "Colección Premium",
+    "coleccion": "premium",
+    "icono": "🎀",
+    "emoji": "💜",
+    "descripcion": "Set de papelería y piezas 3D con diseño propio de lavanda. Todo combinado y listo para usar o regalar.",
+    "tipo": "set",
+    "imagen": "imagenes/productos/premium-lavanda-1.jpg",
+    "imagenes": [
+      "imagenes/productos/premium-lavanda-1.jpg",
+      "imagenes/productos/premium-lavanda-2.jpg"
+    ],
+    "incluye": [
+      "1 agenda tamaño A5, con anillado de discos o tradicional",
+      "1 libreta A6, con anillado de discos o tradicional",
+      "2 hojas de stickers",
+      "1 marcapáginas",
+      "1 lápiz 3D",
+      "1 lápiz con diseño",
+      "1 llavero clicker",
+      "1 chapita"
+    ],
+    "opciones": [
+      {
+        "nombre": "Anillado de la agenda A5",
+        "tipo": "lista",
+        "valores": [
+          "Discos",
+          "Tradicional"
+        ]
+      },
+      {
+        "nombre": "Anillado de la libreta A6",
+        "tipo": "lista",
+        "valores": [
+          "Discos",
+          "Tradicional"
+        ]
+      },
+      {
+        "nombre": "Detalles",
+        "tipo": "texto",
+        "ejemplo": "Ej: indicaciones para tu pedido...",
+        "ayuda": "Opcional."
+      }
+    ],
+    "id": "set-premium-lavanda",
+    "pagina": "set-premium-lavanda.html",
+    "categorias": [
+      "sets"
+    ]
+  },
   "set-calendario-agenda-15x21": {
     "nombre": "Set calendario de escritorio + agenda 15x21 semiescondida",
     "precio": 0,
@@ -689,28 +914,78 @@ window.CP_PRODUCTOS = {
       "negocios"
     ]
   },
+  "huevo-frito-sensorial": {
+    "nombre": "Juguete sensorial huevo frito",
+    "precio": 15000,
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
+    "emoji": "🍳",
+    "descripcion": "Juego sensorial impreso en 3D con una caja de huevos y su sartén, para abrir, sacar y cocinar jugando.",
+    "tipo": "sensorial",
+    "imagen": "imagenes/productos/huevo-frito-sensorial.jpg",
+    "incluye": [
+      "1 caja de huevos",
+      "4 huevos con contenido",
+      "1 sartén"
+    ],
+    "id": "huevo-frito-sensorial",
+    "pagina": "huevo-frito-sensorial.html",
+    "categorias": [
+      "sensoriales"
+    ]
+  },
+  "varita-sensorial": {
+    "nombre": "Varita sensorial giratoria",
+    "precio": 6000,
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
+    "emoji": "🪄",
+    "descripcion": "Varita impresa en 3D con piezas que giran y se mueven, y una estrella en la punta.",
+    "tipo": "sensorial",
+    "imagen": "imagenes/productos/varita-sensorial.jpg",
+    "opciones": [
+      {
+        "nombre": "Modelo y color",
+        "tipo": "texto",
+        "requerido": true,
+        "ejemplo": "Ej: cohete azul, pulpo celeste...",
+        "ayuda": "En la foto: cohete y pulpo."
+      }
+    ],
+    "id": "varita-sensorial",
+    "pagina": "varita-sensorial.html",
+    "categorias": [
+      "sensoriales"
+    ]
+  },
   "cubo-infinito": {
     "nombre": "Cubo infinito",
-    "precio": 7000,
-    "categoria": "mas",
-    "categoriaNombre": "Sensoriales",
-    "icono": "✨",
+    "precio": 6000,
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
     "emoji": "🧊",
     "descripcion": "Producto sensorial de movimiento continuo, compacto y fácil de transportar.",
     "tipo": "sensorial",
-    "imagen": null,
+    "imagen": "imagenes/productos/cubo-infinito-1.jpg",
+    "imagenes": [
+      "imagenes/productos/cubo-infinito-1.jpg",
+      "imagenes/productos/cubo-infinito-2.jpg"
+    ],
     "id": "cubo-infinito",
     "pagina": "cubo-infinito.html",
     "categorias": [
-      "mas"
+      "sensoriales"
     ]
   },
   "estrella-mar-sensorial": {
     "nombre": "Estrella de mar sensorial",
-    "precio": 5000,
-    "categoria": "mas",
-    "categoriaNombre": "Sensoriales",
-    "icono": "✨",
+    "precio": 3000,
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
     "emoji": "⭐",
     "descripcion": "Figura sensorial con diseño de estrella de mar, pensada para manipulación y estimulación táctil.",
     "tipo": "sensorial",
@@ -718,31 +993,31 @@ window.CP_PRODUCTOS = {
     "id": "estrella-mar-sensorial",
     "pagina": "estrella-mar-sensorial.html",
     "categorias": [
-      "mas"
+      "sensoriales"
     ]
   },
   "estrella-palito": {
     "nombre": "Estrella sensorial con palito",
     "precio": 3000,
-    "categoria": "mas",
-    "categoriaNombre": "Sensoriales",
-    "icono": "✨",
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
     "emoji": "🌟",
     "descripcion": "Producto sensorial compacto con diseño de estrella y palito.",
     "tipo": "sensorial",
-    "imagen": null,
+    "imagen": "imagenes/productos/estrella-palito.jpg",
     "id": "estrella-palito",
     "pagina": "estrella-palito.html",
     "categorias": [
-      "mas"
+      "sensoriales"
     ]
   },
   "cono-sensorial": {
     "nombre": "Cono sensorial",
     "precio": 3000,
-    "categoria": "mas",
-    "categoriaNombre": "Sensoriales",
-    "icono": "✨",
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
     "emoji": "🔺",
     "descripcion": "Figura sensorial compacta, fácil de transportar y manipular.",
     "tipo": "sensorial",
@@ -750,71 +1025,137 @@ window.CP_PRODUCTOS = {
     "id": "cono-sensorial",
     "pagina": "cono-sensorial.html",
     "categorias": [
-      "mas"
+      "sensoriales"
     ]
   },
   "esfera-sensorial": {
     "nombre": "Esfera sensorial",
     "precio": 3000,
-    "categoria": "mas",
-    "categoriaNombre": "Sensoriales",
-    "icono": "✨",
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
     "emoji": "🔵",
     "descripcion": "Esfera diseñada para manipulación y estimulación sensorial.",
     "tipo": "sensorial",
-    "imagen": null,
+    "imagen": "imagenes/productos/esfera-sensorial.jpg",
     "id": "esfera-sensorial",
     "pagina": "esfera-sensorial.html",
     "categorias": [
-      "mas"
+      "sensoriales"
     ]
   },
   "clicker-4": {
-    "nombre": "Clicker 4 botones",
+    "nombre": "Clicker personalizado",
     "precio": 5000,
-    "categoria": "mas",
-    "categoriaNombre": "Sensoriales",
-    "icono": "✨",
+    "precioDesde": 5000,
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
     "emoji": "🎮",
-    "descripcion": "Clicker sensorial compuesto por cuatro botones.",
+    "descripcion": "Clicker impreso en 3D con las letras o teclas que elijas. Incluye 4 teclas y cada letra adicional suma $500.",
     "tipo": "sensorial",
-    "imagen": "imagenes/productos/clicker.jpg",
+    "opciones": [
+      {
+        "nombre": "Letras o palabra",
+        "tipo": "letras",
+        "incluidas": 4,
+        "adicional": 500,
+        "maximo": 15,
+        "ejemplo": "Ej: SOFIA"
+      },
+      {
+        "nombre": "Color o preferencia",
+        "tipo": "texto",
+        "ejemplo": "Ej: rosado, celeste, tonos pastel...",
+        "ayuda": "Opcional."
+      }
+    ],
+    "imagen": "imagenes/productos/clicker-personalizado.jpg",
     "id": "clicker-4",
     "pagina": "clicker-4.html",
     "categorias": [
-      "mas"
+      "sensoriales"
+    ]
+  },
+  "clicker-comunicacion": {
+    "nombre": "Clicker de comunicación",
+    "precio": 5000,
+    "precioDesde": 5000,
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
+    "emoji": "💬",
+    "descripcion": "Clicker impreso en 3D con pictogramas a elección para apoyar la comunicación. Elige el tamaño y los pictogramas que necesitas.",
+    "tipo": "sensorial",
+    "imagen": "imagenes/productos/clicker-comunicacion.jpg",
+    "opciones": [
+      {
+        "nombre": "Tamaño",
+        "tipo": "lista",
+        "valores": [
+          "2x2 (4 teclas)",
+          "3x2 (6 teclas)",
+          "3x3 (9 teclas)"
+        ],
+        "precios": {
+          "2x2 (4 teclas)": 5000,
+          "3x2 (6 teclas)": 6500,
+          "3x3 (9 teclas)": 9000
+        }
+      },
+      {
+        "nombre": "Pictogramas",
+        "tipo": "pictogramas",
+        "segun": "Tamaño",
+        "cantidades": {
+          "2x2 (4 teclas)": 4,
+          "3x2 (6 teclas)": 6,
+          "3x3 (9 teclas)": 9
+        }
+      },
+      {
+        "nombre": "Color o preferencia",
+        "tipo": "texto",
+        "ejemplo": "Ej: rosado, celeste, tonos pastel...",
+        "ayuda": "Opcional."
+      }
+    ],
+    "id": "clicker-comunicacion",
+    "pagina": "clicker-comunicacion.html",
+    "categorias": [
+      "sensoriales"
     ]
   },
   "clicker-1": {
     "nombre": "Clicker 1 botón con figura",
     "precio": 4000,
-    "categoria": "mas",
-    "categoriaNombre": "Sensoriales",
-    "icono": "✨",
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
     "emoji": "💗",
     "descripcion": "Clicker individual de un botón acompañado de una figura.",
     "tipo": "sensorial",
-    "imagen": "imagenes/productos/clicker.jpg",
+    "imagen": null,
     "id": "clicker-1",
     "pagina": "clicker-1.html",
     "categorias": [
-      "mas"
+      "sensoriales"
     ]
   },
   "pulpo-sensorial": {
-    "nombre": "Pulpo sensorial",
+    "nombre": "Llavero sensorial pulpo",
     "precio": 3000,
-    "categoria": "mas",
-    "categoriaNombre": "Sensoriales",
-    "icono": "✨",
+    "categoria": "sensoriales",
+    "categoriaNombre": "Sensoriales 3D",
+    "icono": "🌈",
     "emoji": "🐙",
     "descripcion": "Figura de pulpo para manipulación sensorial.",
     "tipo": "sensorial",
-    "imagen": null,
+    "imagen": "imagenes/productos/llavero-pulpo.jpg",
     "id": "pulpo-sensorial",
     "pagina": "pulpo-sensorial.html",
     "categorias": [
-      "mas"
+      "sensoriales"
     ]
   },
   "impresos-3d": {
@@ -1156,3 +1497,46 @@ window.CP_PRODUCTOS_POR_CATEGORIA = function(categoria){
   if(categoria === "todos") return window.CP_PRODUCTOS_LISTA.slice();
   return window.CP_PRODUCTOS_LISTA.filter(p => (p.categorias || [p.categoria]).includes(categoria));
 };
+
+/* Letras que se cobran: todo lo escrito, menos los espacios. */
+window.CP_CONTAR_LETRAS = function(texto){
+  return [...String(texto ?? "").replace(/\s/g,"")].length;
+};
+
+/*
+  Precio de un producto del carrito, calculado siempre desde este catálogo.
+  Lo usan las fichas, el carrito, la página de pago y el servidor que cobra.
+  Productos de negocio: precio total del paquete. Resto: precio por unidad.
+  Devuelve 0 cuando el producto se cotiza.
+*/
+window.CP_PRECIO_ITEM = function(item){
+  const producto = Object.hasOwn(window.CP_PRODUCTOS, item?.productId ?? "") ? window.CP_PRODUCTOS[item.productId] : null;
+  if(!producto) return 0;
+  const detalles = item.details || {};
+
+  if(producto.tipo === "negocio"){
+    const valores = producto.negocio.fields.map(campo => detalles[campo.id]);
+    return Number(producto.negocio.prices[[...valores, String(item.fixedUnits)].join("|")]) || 0;
+  }
+
+  let precio = Number(producto.precio) || 0;
+  (producto.opciones || []).forEach(opcion => {
+    const valor = detalles[opcion.nombre];
+    if(opcion.precios && Object.hasOwn(opcion.precios, valor ?? "")) precio = opcion.precios[valor];
+    if(opcion.tipo === "letras"){
+      precio += Math.max(0, window.CP_CONTAR_LETRAS(valor) - opcion.incluidas) * opcion.adicional;
+    }
+  });
+  return precio;
+};
+
+/* Si un precio cambió, actualiza los productos que ya estaban guardados en el carrito. */
+if(typeof document !== "undefined"){
+  try{
+    const carrito = JSON.parse(localStorage.getItem("cortarPegarCartV1"));
+    if(Array.isArray(carrito)){
+      carrito.forEach(item => { if(item.productId) item.price = window.CP_PRECIO_ITEM(item); });
+      localStorage.setItem("cortarPegarCartV1", JSON.stringify(carrito));
+    }
+  }catch{}
+}

@@ -1,4 +1,3 @@
-const WA = "56950375836";
 const CART_KEY = "cortarPegarCartV1";
 const FAVORITES_KEY = "cortarPegarFavoritesV1";
 const PRODUCTOS = window.CP_PRODUCTOS || {};
@@ -176,15 +175,6 @@ function opcionesActuales(){
   return details;
 }
 
-function textoOpcionesWhatsApp(){
-  const partes = producto.negocio.fields.map(f => `• ${f.label}: ${$(f.id).value}`);
-  partes.push(`• Cantidad: ${$("cantidad").value} unidades`);
-  partes.push(`• Marca: ${$("marca").value.trim() || "-"}`);
-  partes.push(`• Fecha: ${fechaBonita($("fechaNegocio").value)}`);
-  partes.push(`• Detalles: ${$("detalles").value.trim() || "-"}`);
-  return partes.join("\n");
-}
-
 /* =========================
    CARRITO
 ========================= */
@@ -322,20 +312,7 @@ function agregarAlCarrito(){
 }
 
 function checkoutCarrito(){
-  const carrito = obtenerCarrito();
-  if(!carrito.length) return;
-  let subtotal = 0;
-  let hayCotizacion = false;
-  const lineas = carrito.map((item,index)=>{
-    const precio = Number(item.price)||0;
-    const qty = Number(item.qty)||1;
-    const total = item.cartMode === "fixed-price" ? precio : precio*qty;
-    if(precio) subtotal += total; else hayCotizacion = true;
-    const cantidad = item.cartMode === "fixed-price" ? (item.fixedUnits+" unidades") : qty;
-    return `${index+1}. ${item.product}\n${textoDetallesItem(item)}\nCantidad: ${cantidad} · ${precio ? moneda(total) : "Por cotizar"}${item.date ? `\nFecha: ${fechaBonita(item.date)}` : ""}`;
-  }).join("\n\n");
-  const msg = `Hola Cortar y Pegar! Quiero hacer este pedido:\n\n${lineas}\n\nSubtotal: ${moneda(subtotal)}${hayCotizacion ? "\nHay productos por cotizar." : ""}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+  location.href = "pagar.html";
 }
 
 /* =========================
@@ -357,7 +334,7 @@ if(!producto || producto.tipo !== "negocio"){
       <div class="cart-footer">
         <div class="cart-total-line"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
         <div class="cart-note" id="cartNote"></div>
-        <button class="cart-checkout" id="cartCheckout" type="button">Finalizar carrito por WhatsApp</button>
+        <button class="cart-checkout" id="cartCheckout" type="button">Finalizar compra</button>
         <button class="cart-continue" id="cartContinue" type="button">← Seguir comprando</button>
       </div>
     </aside>
@@ -378,7 +355,7 @@ if(!producto || producto.tipo !== "negocio"){
 
     <section class="price-section"><h2>Precios</h2><p class="sub">Elige la combinación que necesitas. Los valores corresponden al total por la cantidad indicada.</p>${tabla()}</section>
 
-    <section class="order-box"><h2>Arma tu pedido</h2><p class="sub">Selecciona tus opciones. Puedes guardarlo en el carrito o enviarlo directamente por WhatsApp.</p><form id="orderForm"><div class="form-grid">${campos()}</div><div class="summary"><div class="sum-row"><span>Opción</span><strong id="summaryVariant"></strong></div><div class="sum-row"><span>Cantidad</span><strong id="summaryQty"></strong></div><div class="sum-row total"><span>Total</span><span id="summaryTotal"></span></div></div><div class="order-actions"><button class="add-cart" id="addToCart" type="button">Agregar al carrito</button><button class="wa" type="submit">Comprar ahora por WhatsApp →</button></div><p class="note">Los detalles finales del diseño se confirman por WhatsApp antes de producir.</p></form></section>
+    <section class="order-box"><h2>Arma tu pedido</h2><p class="sub">Selecciona tus opciones. Puedes guardarlo en el carrito o comprarlo de inmediato.</p><form id="orderForm"><div class="form-grid">${campos()}</div><div class="summary"><div class="sum-row"><span>Opción</span><strong id="summaryVariant"></strong></div><div class="sum-row"><span>Cantidad</span><strong id="summaryQty"></strong></div><div class="sum-row total"><span>Total</span><span id="summaryTotal"></span></div></div><div class="order-actions"><button class="add-cart" id="addToCart" type="button">Agregar al carrito</button><button class="wa" type="submit">Comprar ahora</button></div><p class="note">Los detalles finales del diseño se confirman por WhatsApp antes de producir.</p></form></section>
 
     <footer>Cortar & Pegar · <a href="https://www.instagram.com/cortar_y.pegar/" target="_blank" rel="noopener noreferrer">@cortar_y.pegar</a> · <a href="https://wa.me/56950375836" target="_blank" rel="noopener noreferrer">WhatsApp</a></footer>`;
 
@@ -419,11 +396,10 @@ if(!producto || producto.tipo !== "negocio"){
 
   $("orderForm").onsubmit = e => {
     e.preventDefault();
-    if(!$("orderForm").reportValidity()) return;
-    const p = precioActual();
-    if(!p){ alert("Selecciona una combinación válida."); return; }
-    const msg = `Hola Cortar y Pegar! Quiero hacer un pedido:\n\n• Producto: ${producto.nombre}\n${textoOpcionesWhatsApp()}\n• Total: ${moneda(p)}`;
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+    const item = crearItemNegocio();
+    if(!item){ alert("Selecciona una combinación válida."); return; }
+    localStorage.setItem("cortarPegarDirectoV1", JSON.stringify(item));
+    location.href = "pagar.html?directo=1";
   };
 
   renderCarrito();
