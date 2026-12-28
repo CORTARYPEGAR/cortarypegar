@@ -15,7 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cortar & Pegar | Papelería personalizada">
 <meta property="og:description" content="Papelería personalizada, agendas, cuadernos, regalos, productos sensoriales, impresiones 3D y soluciones para negocios de Cortar & Pegar.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cortarypegar.github.io/cortarypegar/imagenes/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cortar & Pegar, papelería personalizada">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cortarypegar.github.io/cortarypegar/imagenes/vista-previa.jpg">
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -324,6 +329,10 @@ nav a.on{
   background:var(--lila);
 }
 
+.dots button:nth-child(4){
+  background:var(--rosa);
+}
+
 .dots button.on{
   opacity:1;
   transform:scale(1.3);
@@ -356,6 +365,15 @@ nav a.on{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:clamp(10px,2vw,20px);
+}
+
+.sec-text{
+  margin:-6px 4px 14px;
+  color:var(--texto2);
+}
+
+.premium-grid{
+  grid-template-columns:repeat(4,1fr);
 }
 
 .card{
@@ -1362,6 +1380,24 @@ footer a:hover{
 
 .cart-fixed{padding:7px 11px;border:1px solid var(--borde);border-radius:99px;color:var(--texto2);font-size:12px;background:#FFF8FB;}
 
+
+/* Encabezado en celular: el logo se adapta para que el carrito no se corte */
+@media(max-width:600px){
+  .top{
+    grid-template-columns:auto minmax(0,1fr) auto;
+  }
+  .logo{
+    width:100%;
+    max-width:150px;
+    justify-self:center;
+  }
+}
+
+@media(max-width:800px){
+  .premium-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
 </style>
 
 </head>
@@ -1444,6 +1480,10 @@ Productos
 
 <a href="catalogo.html?categoria=negocios">
 💼 Negocios &amp; Packaging
+</a>
+
+<a href="catalogo.html?categoria=sensoriales">
+🌈 Sensoriales 3D
 </a>
 
 <a href="catalogo.html?categoria=mas">
@@ -1574,7 +1614,7 @@ $0
 class="cart-checkout"
 id="cartCheckout">
 
-Finalizar carrito por WhatsApp
+Finalizar compra
 
 </button>
 
@@ -1823,6 +1863,10 @@ href="catalogo.html?categoria=agendas">
 🎀 Sets
 </a>
 
+<a href="catalogo.html?categoria=sensoriales">
+🌈 Sensoriales
+</a>
+
 <a href="catalogo.html?categoria=mas">
 ⋯ Más
 </a>
@@ -1835,6 +1879,32 @@ href="catalogo.html?categoria=agendas">
 <div class="slides">
 
 <article class="slide on">
+
+<div>
+
+<h2>
+Colección
+<b>Premium</b>
+</h2>
+
+<p>
+Sets de papelería y 3D con diseño propio: fresas, cerezas, girasol y lavanda ♡
+</p>
+
+</div>
+
+<div class="hero-product">
+<div class="hero-emoji" aria-label="Set Premium Fresas">🍓</div>
+<img
+src="imagenes/productos/premium-portada.jpg"
+alt="Set Premium Fresas con agenda, libreta, stickers y accesorios"
+onerror="this.style.display='none'">
+</div>
+
+</article>
+
+
+<article class="slide">
 
 <div>
 
@@ -1925,10 +1995,30 @@ onerror="this.style.display='none'">
 <button class="on"></button>
 <button></button>
 <button></button>
+<button></button>
 
 </div>
 
 </section>
+
+
+<div class="sec">
+
+<h2>
+🎀 Colección Premium
+</h2>
+
+<a href="catalogo.html?categoria=sets">
+Ver sets →
+</a>
+
+</div>
+
+<p class="sec-text">
+Sets de papelería y 3D con diseño propio.
+</p>
+
+<div class="grid premium-grid" id="premiumGrid"></div>
 
 
 <div class="sec" id="productos">
@@ -2460,12 +2550,32 @@ const FAVORITES_KEY =
 const PRODUCTOS = window.CP_PRODUCTOS_LISTA || [];
 
 
+/* COLECCIÓN PREMIUM */
+
+$('premiumGrid').innerHTML =
+PRODUCTOS
+.filter(p => p.coleccion === 'premium')
+.map(p => `
+<article class="card">
+<div class="product-img-wrap">
+<div class="product-emoji-fallback">${p.emoji}</div>
+${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" class="product-img" loading="lazy" onerror="this.style.display='none'">` : ''}
+<button class="heart" type="button" data-favorite-id="${p.id}" aria-label="Agregar a favoritos" aria-pressed="false">♡</button>
+</div>
+<h3>${p.nombre}</h3>
+<div class="pr"></div>
+<button class="btn" data-page="${p.pagina}">Ver producto</button>
+</article>`)
+.join('');
+
+
 /* PRODUCTOS */
+/* Los que tienen opciones propias se piden desde su ficha. */
 
 const P = {};
 
 PRODUCTOS
-.filter(producto => producto.tipo !== "negocio")
+.filter(producto => producto.tipo !== "negocio" && !producto.opciones)
 .forEach(producto => {
   const grupo = producto.categoriaNombre || "Otros";
   if(!P[grupo]) P[grupo] = [];
@@ -2595,14 +2705,6 @@ valor.toLocaleString('es-CL') +
 }
 
 
-function monedaCorta(valor){
-
-return '$' +
-valor.toLocaleString('es-CL');
-
-}
-
-
 function fechaBonita(fecha){
 
 if(!fecha){
@@ -2641,7 +2743,7 @@ function actualizarDestacadosDesdeCatalogo(){
     const card = heart.closest('.card');
     const price = card?.querySelector('.pr');
     if(!producto || !price) return;
-    if(producto.tipo === 'negocio' && producto.precioDesde){
+    if(producto.precioDesde){
       price.textContent = 'Desde ' + moneda(producto.precioDesde);
     }else{
       price.textContent = producto.precio ? moneda(producto.precio) : 'Consultar';
@@ -2844,7 +2946,7 @@ ${escapar(p.grupo)}
 
 <span class="search-result-price">
 
-${p.precio ? moneda(p.precio) : (p.precioDesde ? 'Desde ' + moneda(p.precioDesde) : 'Consultar')}
+${p.precioDesde ? 'Desde ' + moneda(p.precioDesde) : (p.precio ? moneda(p.precio) : 'Consultar')}
 
 </span>
 
@@ -3436,19 +3538,7 @@ $('cartItems').onclick=e=>{
   guardarCarrito(carrito);
 };
 
-$('cartCheckout').onclick=()=>{
-  const carrito=obtenerCarrito();if(!carrito.length)return;
-  let subtotal=0,cotizar=false;
-  const productos=carrito.map((item,index)=>{
-    const qty=Number(item.qty)||1,precio=Number(item.price)||0,total=item.cartMode==="fixed-price"?precio:precio*qty;
-    if(precio)subtotal+=total;else cotizar=true;
-    const cantidad=item.cartMode==="fixed-price"?(item.fixedUnits+' unidades'):qty;
-    const fecha=item.date?`\nFecha: ${fechaBonita(item.date)}`:'';
-    return `${index+1}. ${item.product}\n${textoDetallesItem(item)}\nCantidad: ${cantidad} · ${precio?monedaCorta(total):'Por cotizar'}${fecha}`;
-  }).join('\n\n');
-  const mensaje=`Hola Cortar y Pegar! Quiero hacer este pedido:\n\n${productos}\n\nSubtotal: ${moneda(subtotal)}${cotizar?'\nHay productos por cotizar.':''}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(mensaje)}`,'_blank');
-};
+$('cartCheckout').onclick=()=>{ location.href='pagar.html'; };
 
 
 /* =========================
@@ -3467,16 +3557,13 @@ return;
 }
 
 
-const total =
+/* Con precio: directo a la página de pago, sin tocar el carrito. */
 
-item.price
-?
-moneda(
-item.price *
-item.qty
-)
-:
-'Por cotizar';
+if(item.price){
+localStorage.setItem('cortarPegarDirectoV1',JSON.stringify(item));
+location.href='pagar.html?directo=1';
+return;
+}
 
 
 const mensaje =
@@ -3488,7 +3575,7 @@ const mensaje =
 • Texto: ${item.text || '-'}
 • Cantidad: ${item.qty}
 • Fecha: ${fechaBonita(item.date)}
-• Total: ${total}`;
+• Total: Por cotizar`;
 
 
 window.open(
@@ -3588,4 +3675,4 @@ renderCarrito();
 
 </body>
 
-</html>
+</html>

@@ -1,0 +1,14 @@
+# Configuración para publicar la página en Netlify.
+
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Lo que pide el enlace de instalación.
+[template.environment]
+  MP_ACCESS_TOKEN = "Clave de Mercado Pago (Access Token de producción)"
+  RESEND_API_KEY = "Clave de Resend (empieza con re_)"
+  AVISO_CORREO = "Correo donde llegarán los pedidos"

@@ -15,7 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cortar & Pegar | Catálogo">
 <meta property="og:description" content="Explora el catálogo de Cortar & Pegar: agendas, cuadernos, regalos, sets, productos sensoriales, impresiones 3D y packaging para negocios.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cortarypegar.github.io/cortarypegar/imagenes/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cortar & Pegar, papelería personalizada">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cortarypegar.github.io/cortarypegar/imagenes/vista-previa.jpg">
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1037,6 +1042,28 @@ footer a:hover{
 
 .cart-fixed{padding:7px 11px;border:1px solid var(--borde);border-radius:99px;color:var(--texto2);font-size:12px;background:#FFF8FB;}
 
+
+/* Encabezado en celular: el logo se adapta para que el carrito no se corte */
+@media(max-width:600px){
+  .top{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    gap:8px;
+  }
+  .logo{
+    width:100%;
+    max-width:150px;
+    justify-self:center;
+  }
+}
+@media(max-width:380px){
+  .top-actions{
+    gap:6px;
+  }
+  .top-actions .ic, .top-actions .icon-btn{
+    width:38px;
+    height:38px;
+  }
+}
 </style>
 
 </head>
@@ -1162,7 +1189,7 @@ class="cart-checkout"
 id="cartCheckout"
 type="button">
 
-Finalizar carrito por WhatsApp
+Finalizar compra
 
 </button>
 
@@ -1367,6 +1394,12 @@ data-category-link="negocios">
 </a>
 
 <a
+href="catalogo.html?categoria=sensoriales"
+data-category-link="sensoriales">
+🌈 Sensoriales
+</a>
+
+<a
 href="catalogo.html?categoria=mas"
 data-category-link="mas">
 
@@ -1449,7 +1482,6 @@ Cortar & Pegar · <a href="https://www.instagram.com/cortar_y.pegar/" target="_b
 /* ==============================
    CONFIGURACIÓN
 ============================== */
-const WA = "56950375836";
 const CART_KEY = "cortarPegarCartV1";
 const FAVORITES_KEY = "cortarPegarFavoritesV1";
 const CATEGORIAS = window.CP_CATEGORIAS || {};
@@ -1459,17 +1491,17 @@ const PRODUCTOS = window.CP_PRODUCTOS_LISTA || [];
    UTILIDADES
 ============================== */
 function moneda(valor){ return "$" + Number(valor).toLocaleString("es-CL") + " CLP"; }
-function monedaCorta(valor){ return "$" + Number(valor).toLocaleString("es-CL"); }
 function fechaBonita(fecha){ return fecha ? fecha.split("-").reverse().join("/") : "-"; }
 function escapar(texto){
   return String(texto ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
 }
 function normalizar(texto){ return String(texto ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 function precioTexto(producto){
-  if(producto.tipo === "negocio" && producto.precioDesde) return "Desde " + moneda(producto.precioDesde);
+  if(producto.precioDesde) return "Desde " + moneda(producto.precioDesde);
   return producto.precio ? moneda(producto.precio) : "Consultar precio";
 }
 function etiquetaCategoria(producto){
+  if(producto.coleccion) return producto.categoriaNombre;
   if(categoriaActual !== "todos" && CATEGORIAS[categoriaActual]) return CATEGORIAS[categoriaActual].titulo;
   return producto.categoriaNombre || CATEGORIAS[producto.categoria]?.titulo || "Producto";
 }
@@ -1488,6 +1520,7 @@ const CATEGORIAS_PERMITIDAS = [
   "regalos",
   "sets",
   "negocios",
+  "sensoriales",
   "mas"
 ];
 
@@ -1546,6 +1579,11 @@ document.title = `Cortar & Pegar | ${categoriaMeta.titulo}`;
 document.querySelectorAll("[data-category-link]").forEach(link => {
   link.classList.toggle("on", link.dataset.categoryLink === categoriaActual);
 });
+
+/* Deja a la vista la categoría actual cuando los botones no caben. */
+const navCategorias = document.querySelector(".category-nav");
+const linkActual = navCategorias.querySelector(".on");
+navCategorias.scrollLeft = linkActual.offsetLeft - navCategorias.offsetLeft - (navCategorias.clientWidth - linkActual.offsetWidth) / 2;
 
 /* ==============================
    FAVORITOS
@@ -1705,20 +1743,7 @@ document.getElementById("cartItems").onclick=e=>{
   guardarCarrito(c);
 };
 
-document.getElementById("cartCheckout").onclick=()=>{
-  const c=obtenerCarrito(); if(!c.length) return;
-  let subtotal=0, cot=false;
-  const lineas=c.map((item,index)=>{
-    const qty=Number(item.qty)||1, precio=Number(item.price)||0;
-    const total=item.cartMode==="fixed-price"?precio:precio*qty;
-    if(precio) subtotal+=total; else cot=true;
-    const cantidad=item.cartMode==="fixed-price"?(item.fixedUnits+" unidades"):qty;
-    const fecha=item.date?`\nFecha: ${fechaBonita(item.date)}`:"";
-    return `${index+1}. ${item.product||"Producto"}\n${textoDetallesItem(item)}\nCantidad: ${cantidad} · ${precio?monedaCorta(total):"Por cotizar"}${fecha}`;
-  }).join("\n\n");
-  const msg=`Hola Cortar y Pegar! Quiero hacer este pedido:\n\n${lineas}\n\nSubtotal: ${moneda(subtotal)}${cot?"\nHay productos por cotizar.":""}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
-};
+document.getElementById("cartCheckout").onclick=()=>{ location.href="pagar.html"; };
 
 /* ==============================
    LOGO / ESC / INICIO
@@ -1733,4 +1758,4 @@ renderCarrito();
 
 </body>
 
-</html>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisar la tienda | Cortar & Pegar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E0338A">
+<link rel="icon" type="image/png" href="imagenes/logo.png">
+<link rel="stylesheet" href="css/producto.css">
+<link rel="stylesheet" href="css/pagar.css">
+</head>
+<body>
+
+<div class="app">
+
+<header class="top">
+<div></div>
+<div class="logo"><a href="index.html"><img src="imagenes/logo.png" alt="Cortar & Pegar, inicio"></a></div>
+<div></div>
+</header>
+
+<main class="revisar">
+<h1 class="pagar-title" id="titulo">Revisando la tienda…</h1>
+<div id="lista" aria-live="polite"></div>
+<button class="boton suave" type="button" onclick="location.reload()">Revisar de nuevo</button>
+</main>
+
+</div>
+
+<script>
+const CLAVES = "Se cambia en Netlify, como explica la última página de las instrucciones.";
+const PARTES = {
+  pagina:["Página",{
+    ok:"Cualquier persona puede entrar.",
+    privada:"La tienda está en privado: los clientes no pueden entrar y no llegarían los avisos. Hay que dejarla pública en Netlify."
+  }],
+  mercadoPago:["Mercado Pago",{
+    ok:"La clave funciona y los pagos llegan a esa cuenta.",
+    falta:"Falta la clave de Mercado Pago. " + CLAVES,
+    prueba:"Esa clave es la de prueba y no cobra de verdad. Hay que copiar el Access Token de producción. " + CLAVES,
+    clave:"Mercado Pago no reconoce la clave. Hay que copiar otra vez el Access Token completo. " + CLAVES,
+    cobro:"La clave es de esta cuenta, pero Mercado Pago no deja crear cobros con ella. Revise que la aplicación sea de Checkout Pro con la API de Preferences.",
+    pais:"La cuenta de Mercado Pago no es de Chile, así que no puede cobrar en pesos chilenos."
+  }],
+  correo:["Avisos por correo",{
+    ok:"Se envió un correo de prueba. Si no aparece, revise la carpeta de spam y márquelo como deseado.",
+    falta:"Falta la clave de Resend o el correo donde llegan los pedidos. " + CLAVES,
+    clave:"Resend no reconoce la clave. Hay que crear otra y copiarla completa. " + CLAVES,
+    destinatario:"El correo de los pedidos tiene que ser el mismo con el que se creó la cuenta de Resend. " + CLAVES
+  }]
+};
+const ERROR = "No se pudo revisar ahora. Espere un minuto y pruebe de nuevo.";
+
+const titulo = document.getElementById("titulo");
+fetch("/.netlify/functions/revisar")
+  .then(r => r.json())
+  .then(d => {
+    const bien = Object.keys(PARTES).every(k => d[k] === "ok");
+    titulo.textContent = bien ? "Todo listo para vender" : "Falta un detalle";
+    document.getElementById("lista").innerHTML = Object.entries(PARTES).map(([k,[nombre,textos]]) =>
+      `<section class="custom-box ${d[k] === "ok" ? "bien" : "mal"}"><h2>${d[k] === "ok" ? "✅" : "⚠️"} ${nombre}</h2><p>${textos[d[k]] || ERROR}</p></section>`
+    ).join("");
+  })
+  .catch(() => {
+    titulo.textContent = "El pago no está instalado aquí";
+    document.getElementById("lista").innerHTML = '<section class="custom-box mal"><p>Abra esta página desde la dirección nueva de la tienda, la que termina en netlify.app.</p></section>';
+  });
+</script>
+</body>
+</html>
